@@ -464,9 +464,6 @@ open class SecretKeyKeystoreWrapper @Inject constructor(
                 .setKeySize(256)
                 .setUserAuthenticationRequired(false)
                 .apply {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        setUnlockedDeviceRequired(true)
-                    }
                     if (useStrongBox && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                         setIsStrongBoxBacked(true)
                     }
